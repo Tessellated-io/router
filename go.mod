@@ -1,9 +1,9 @@
 module github.com/tessellated-io/router
 
-go 1.26.0
+go 1.26.11
 
 require (
-	github.com/tessellated-io/fractal/core v0.11.0
+	github.com/tessellated-io/fractal/core v0.23.12
 	github.com/tessellated-io/pickaxe v1.3.0
 	gopkg.in/yaml.v2 v2.4.0
 )
