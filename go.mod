@@ -1,6 +1,6 @@
 module github.com/tessellated-io/router
 
-go 1.20
+go 1.26.0
 
 require (
 	github.com/tessellated-io/pickaxe v1.1.0
@@ -15,5 +15,5 @@ require (
 	github.com/mattn/go-isatty v0.0.19 // indirect
 	github.com/pkg/errors v0.9.1 // indirect
 	github.com/rs/zerolog v1.29.1 // indirect
-	golang.org/x/sys v0.10.0 // indirect
+	golang.org/x/sys v0.51.0 // indirect
 )
