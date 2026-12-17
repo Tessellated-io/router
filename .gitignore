@@ -1,3 +1,6 @@
 config.yaml
 build/
 TODO
+.DS_Store
+.claude
+.private-actions

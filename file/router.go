@@ -55,6 +55,6 @@ func (fr *fileRouter) loadConfigFile() error {
 		return types.NewChain(networkConfig.ChainID, &networkConfig.GrpcEndpoint)
 	})
 
-	fr.BaseRouter.AddChains(chains)
+	fr.AddChains(chains)
 	return nil
 }
