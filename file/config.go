@@ -6,8 +6,8 @@ import (
 
 	"gopkg.in/yaml.v2"
 
+	"github.com/tessellated-io/fractal/core/log"
 	"github.com/tessellated-io/pickaxe/config"
-	"github.com/tessellated-io/pickaxe/log"
 )
 
 type Config struct {
