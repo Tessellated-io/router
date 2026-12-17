@@ -4,9 +4,10 @@ import (
 	"fmt"
 	"os"
 
+	"gopkg.in/yaml.v2"
+
 	"github.com/tessellated-io/pickaxe/config"
 	"github.com/tessellated-io/pickaxe/log"
-	"gopkg.in/yaml.v2"
 )
 
 type Config struct {
