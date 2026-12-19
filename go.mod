@@ -4,7 +4,7 @@ go 1.26.11
 
 require (
 	github.com/tessellated-io/fractal/core v0.23.13
-	github.com/tessellated-io/pickaxe v1.3.4
+	github.com/tessellated-io/pickaxe v1.3.5
 	gopkg.in/yaml.v2 v2.4.0
 )
 
