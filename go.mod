@@ -3,7 +3,7 @@ module github.com/tessellated-io/router
 go 1.26.11
 
 require (
-	github.com/tessellated-io/pickaxe v1.4.3
+	github.com/tessellated-io/pickaxe v1.4.4
 	go.yaml.in/yaml/v3 v3.0.5
 )
 
