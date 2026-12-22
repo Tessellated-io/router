@@ -5,10 +5,11 @@ import (
 	"os"
 	"path/filepath"
 
+	"go.yaml.in/yaml/v3"
+
 	"github.com/tessellated-io/pickaxe/config"
 	"github.com/tessellated-io/pickaxe/file"
 	"github.com/tessellated-io/pickaxe/log"
-	"go.yaml.in/yaml/v3"
 )
 
 type Config struct {

@@ -4,10 +4,7 @@ go 1.26.11
 
 require (
 	github.com/tessellated-io/pickaxe v1.4.3
-	gopkg.in/yaml.v2 v2.4.0
+	go.yaml.in/yaml/v3 v3.0.5
 )
 
-require (
-	github.com/dpotapov/slogpfx v0.0.0-20230917063348-41a73c95c536 // indirect
-	go.yaml.in/yaml/v3 v3.0.5 // indirect
-)
+require github.com/dpotapov/slogpfx v0.0.0-20230917063348-41a73c95c536 // indirect
