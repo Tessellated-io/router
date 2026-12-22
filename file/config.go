@@ -5,11 +5,10 @@ import (
 	"os"
 	"path/filepath"
 
-	"gopkg.in/yaml.v2"
-
 	"github.com/tessellated-io/pickaxe/config"
 	"github.com/tessellated-io/pickaxe/file"
 	"github.com/tessellated-io/pickaxe/log"
+	"go.yaml.in/yaml/v3"
 )
 
 type Config struct {
@@ -60,12 +59,16 @@ func InitializeConfigFile(filename, configurationDirectory string, logger *log.L
 	}
 
 	// Create folder if needed
-	err := file.CreateDirectoryIfNeeded(configurationDirectory)
+	normalized, err := file.NormalizePath(configurationDirectory)
+	if err != nil {
+		return err
+	}
+	err = file.CreateDirectoryIfNeeded(normalized)
 	if err != nil {
 		return err
 	}
 
-	routerConfigFile := filepath.Join(configurationDirectory, filename)
+	routerConfigFile := filepath.Join(normalized, filename)
 	header := "This is a file to route chain IDs to RPC endpoints"
 
 	data, err := config.MarshalWithComments(routerConfig, header)
