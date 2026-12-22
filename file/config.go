@@ -3,11 +3,13 @@ package file
 import (
 	"fmt"
 	"os"
+	"path/filepath"
 
 	"gopkg.in/yaml.v2"
 
-	"github.com/tessellated-io/fractal/core/log"
 	"github.com/tessellated-io/pickaxe/config"
+	"github.com/tessellated-io/pickaxe/file"
+	"github.com/tessellated-io/pickaxe/log"
 )
 
 type Config struct {
@@ -21,7 +23,12 @@ type NetworkConfig struct {
 
 // Parse a file into a UserConfig
 func parseConfig(filename string) (*Config, error) {
-	data, err := os.ReadFile(config.ExpandHomeDir(filename))
+	normalizedPath, err := file.NormalizePath(filename)
+	if err != nil {
+		return nil, err
+	}
+
+	data, err := os.ReadFile(normalizedPath)
 	if err != nil {
 		return nil, err
 	}
@@ -53,16 +60,18 @@ func InitializeConfigFile(filename, configurationDirectory string, logger *log.L
 	}
 
 	// Create folder if needed
-	err := config.CreateDirectoryIfNeeded(configurationDirectory, logger)
+	err := file.CreateDirectoryIfNeeded(configurationDirectory)
 	if err != nil {
 		return err
 	}
 
-	routerConfigFile := fmt.Sprintf("%s/%s", configurationDirectory, filename)
-	header := "This is a file to route chain IDs to RPC endpoints\n"
-	err = config.WriteYamlWithComments(routerConfig, header, routerConfigFile, logger)
+	routerConfigFile := filepath.Join(configurationDirectory, filename)
+	header := "This is a file to route chain IDs to RPC endpoints"
+
+	data, err := config.MarshalWithComments(routerConfig, header)
 	if err != nil {
-		return err
+		return fmt.Errorf("unable to marshal router configuration: %w", err)
 	}
-	return nil
+
+	return file.SafeWrite(routerConfigFile, data, logger)
 }

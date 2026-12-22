@@ -1,7 +1,7 @@
 package file
 
 import (
-	"github.com/tessellated-io/pickaxe/arrays"
+	"github.com/tessellated-io/pickaxe/slicesx"
 	"github.com/tessellated-io/router/base"
 	"github.com/tessellated-io/router/types"
 )
@@ -51,7 +51,7 @@ func (fr *fileRouter) loadConfigFile() error {
 		return err
 	}
 
-	chains := arrays.Map(parsed.Networks, func(networkConfig NetworkConfig) types.Chain {
+	chains := slicesx.Map(parsed.Networks, func(networkConfig NetworkConfig) types.Chain {
 		return types.NewChain(networkConfig.ChainID, &networkConfig.GrpcEndpoint)
 	})
 
